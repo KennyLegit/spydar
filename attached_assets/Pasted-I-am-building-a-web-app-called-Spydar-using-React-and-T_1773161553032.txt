@@ -1,0 +1,59 @@
+I am building a web app called Spydar using React and Tailwind CSS on Replit. I need you to set up the project configuration files before we build any components. Please do the following three things:
+ 
+TASK 1 — UPDATE tailwind.config.js:
+Replace the entire contents of tailwind.config.js with the following configuration. The content array must scan all React files so Tailwind picks up all class names:
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"]
+  theme: extend the default theme with no changes for now
+  plugins: empty array
+ 
+TASK 2 — UPDATE src/index.css:
+Replace the entire contents of src/index.css with this exact code. Start with the Google Fonts import, then the Tailwind directives, then the CSS custom properties, then the global resets:
+ 
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@300;400;500;600;700;800&display=swap");
+ 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+ 
+:root {
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --surface2: #F4F3EF;
+  --border: #E8E8E4;
+  --border2: #D4D3CE;
+  --text: #18171A;
+  --text2: #6B6870;
+  --text3: #A8A6AE;
+  --accent: #1A56DB;
+  --accent-bg: #EEF3FF;
+  --accent-dim: #1247C0;
+  --spider: #0F172A;
+  --green: #059669;
+  --green-bg: #ECFDF5;
+  --amber: #D97706;
+  --amber-bg: #FFFBEB;
+  --red: #DC2626;
+  --red-bg: #FEF2F2;
+  --purple: #7C3AED;
+  --purple-bg: #F5F3FF;
+  --mono: "DM Mono", monospace;
+  --sans: "Cabinet Grotesk", sans-serif;
+}
+ 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+html, body, #root {
+  height: 100%;
+  font-family: "Cabinet Grotesk", sans-serif;
+  background-color: #FAFAF8;
+  color: #18171A;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+ 
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D4D3CE; border-radius: 2px; }
+ 
+TASK 3 — UPDATE src/main.jsx:
+Wrap the App component in a BrowserRouter from react-router-dom so routing works. The file should import React, ReactDOM, BrowserRouter from react-router-dom, import App from ./App, import ./index.css, and render BrowserRouter wrapping App inside ReactDOM.createRoot.
