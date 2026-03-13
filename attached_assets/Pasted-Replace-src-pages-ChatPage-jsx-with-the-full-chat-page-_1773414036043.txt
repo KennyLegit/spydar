@@ -1,0 +1,46 @@
+Replace src/pages/ChatPage.jsx with the full chat page component. This component is a flex column that fills all available space (flex: 1, display: flex, flex-direction: column, overflow: hidden, background: #FAFAF8).
+ 
+The page has two main areas: a scrollable messages area that fills all available height, and a fixed input bar pinned to the bottom.
+ 
+--- MESSAGES AREA ---
+A div with flex: 1, overflow-y: auto, padding: 28px 36px, display: flex, flex-direction: column, gap: 24px.
+ 
+When the messages array in state is empty, show the WELCOME STATE centered in this area:
+ 
+WELCOME STATE is a flex column, align-items center, text-align center, padding 48px 32px 32px, max-width 560px, margin 0 auto, width 100%.
+ 
+WELCOME ICON: A 52x52px box, background #0F172A, border-radius 14px, display flex, align-items center, justify-content center, margin-bottom 18px, font-size 22px, box-shadow 0 8px 24px rgba(0,0,0,0.14). Shows the spider emoji 🕷.
+ 
+WELCOME HEADING: The text "What do you want to find?" in font Cabinet Grotesk, font-size 24px, font-weight 800, color #18171A, letter-spacing -0.5px, margin-bottom 8px.
+ 
+WELCOME SUBTITLE: The text "Type anything — a company name, LinkedIn URL, location, or hashtag. Spydar figures out the rest and extracts exactly what you need." in 13px, color #6B6870, line-height 1.6, margin-bottom 28px, font-weight 400.
+ 
+PROMPT CARDS GRID: A 2x2 grid (display grid, grid-template-columns: 1fr 1fr, gap 8px, width 100%).
+ 
+The four cards in order:
+ 
+CARD 1 — LinkedIn Lookup:
+  Icon: 🔗 at 17px, display block, margin-bottom 5px
+  Title: "LinkedIn Lookup" in 12px font-weight 700 color #18171A, margin-bottom 2px
+  Description: "Get decision makers at Paystack" in 11px color #6B6870, line-height 1.4
+  Clicking this card fills the input with the text: "Get me the decision makers at Paystack with their emails"
+ 
+CARD 2 — Google Maps:
+  Icon: 🗺️
+  Title: "Google Maps"
+  Description: "Businesses in Victoria Island, Lagos"
+  Clicking fills input with: "Find all businesses with phone numbers in Victoria Island Lagos"
+ 
+CARD 3 — Website Scrape:
+  Icon: 🌐
+  Title: "Website Scrape"
+  Description: "Extract contacts from stripe.com"
+  Clicking fills input with: "Scrape stripe.com for team members and contact information"
+ 
+CARD 4 — Reddit Intel:
+  Icon: 👽
+  Title: "Reddit Intel"
+  Description: "Find CRM pain points on Reddit"
+  Clicking fills input with: "Search Reddit for posts about CRM frustration and pain points"
+ 
+ALL CARDS share this styling: padding 13px 14px, background white, border 1px solid #E8E8E4, border-radius 8px, text-align left, cursor pointer, transition all 0.14s, font-family Cabinet Grotesk. On hover: border-color #D4D3CE, box-shadow 0 1px 4px rgba(0,0,0,0.06), transform translateY(-1px). When a card is clicked it also transitions to conversation state (sets a showConversation boolean to true in state)
