@@ -126,6 +126,43 @@ export default function NotificationsPage() {
         </button>
       </div>
 
+      {/* EMPTY STATE */}
+      {notifications.length === 0 && (
+        <div
+          data-testid="notifications-empty"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+            padding: "80px 40px",
+          }}
+        >
+          <div style={{ fontSize: 48, color: "#D4D3CE", marginBottom: 16, lineHeight: 1 }}>🔔</div>
+          <div
+            style={{
+              fontFamily: '"Cabinet Grotesk", sans-serif',
+              fontSize: 16,
+              fontWeight: 800,
+              color: "#18171A",
+              marginBottom: 6,
+            }}
+          >
+            All caught up!
+          </div>
+          <div
+            style={{
+              fontSize: 13,
+              color: "#6B6870",
+              fontFamily: '"Cabinet Grotesk", sans-serif',
+              lineHeight: 1.5,
+            }}
+          >
+            No new notifications. Spydar will let you know when something happens.
+          </div>
+        </div>
+      )}
+
       {/* NOTIFICATION ROWS */}
       <div>
         {notifications.map((notif, i) => {

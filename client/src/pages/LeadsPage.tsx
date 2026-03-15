@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 
 type Source = "LinkedIn" | "Maps" | "Website" | "Instagram" | "Reddit" | "TikTok";
 type LeadStatus = "Valid" | "Risky" | "Invalid" | "N/A";
@@ -104,6 +105,8 @@ const sampleLeads: Lead[] = [
 const filterChips = ["All (847)", "✓ Valid email", "🔗 LinkedIn", "🗺️ Maps", "C-Suite"];
 
 export default function LeadsPage() {
+  const [, navigate] = useLocation();
+  const [leads, setLeads] = useState<Lead[]>(sampleLeads);
   const [searchValue, setSearchValue] = useState("");
   const [activeFilter, setActiveFilter] = useState("All (847)");
   const [exportHovered, setExportHovered] = useState(false);
@@ -194,6 +197,23 @@ export default function LeadsPage() {
         {/* Right-side actions */}
         <div style={{ marginLeft: "auto", display: "flex", gap: 7 }}>
           <button
+            data-testid="btn-toggle-empty"
+            onClick={() => setLeads((prev) => (prev.length > 0 ? [] : sampleLeads))}
+            style={{
+              background: "transparent",
+              border: "1px solid #E8E8E4",
+              color: "#A8A6AE",
+              fontSize: 10,
+              fontWeight: 600,
+              padding: "5px 10px",
+              borderRadius: 5,
+              cursor: "pointer",
+              fontFamily: '"Cabinet Grotesk", sans-serif',
+            }}
+          >
+            {leads.length > 0 ? "Clear" : "Restore"}
+          </button>
+          <button
             data-testid="btn-filter"
             onMouseEnter={() => setFilterHovered(true)}
             onMouseLeave={() => setFilterHovered(false)}
@@ -234,7 +254,66 @@ export default function LeadsPage() {
         </div>
       </div>
 
+      {/* EMPTY STATE */}
+      {leads.length === 0 && (
+        <div
+          data-testid="leads-empty"
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            padding: "80px 40px",
+          }}
+        >
+          <div style={{ fontSize: 48, color: "#D4D3CE", marginBottom: 16, lineHeight: 1 }}>🕷</div>
+          <div
+            style={{
+              fontFamily: '"Cabinet Grotesk", sans-serif',
+              fontSize: 16,
+              fontWeight: 800,
+              color: "#18171A",
+              marginBottom: 6,
+            }}
+          >
+            No leads yet
+          </div>
+          <div
+            style={{
+              fontSize: 13,
+              color: "#6B6870",
+              fontFamily: '"Cabinet Grotesk", sans-serif',
+              maxWidth: 300,
+              lineHeight: 1.5,
+              marginBottom: 20,
+            }}
+          >
+            Run your first Spydar search to start building your leads database.
+          </div>
+          <button
+            data-testid="btn-start-searching"
+            onClick={() => navigate("/")}
+            style={{
+              background: "#1A56DB",
+              color: "#FFFFFF",
+              fontSize: 13,
+              fontWeight: 600,
+              padding: "10px 20px",
+              borderRadius: 5,
+              border: "none",
+              cursor: "pointer",
+              fontFamily: '"Cabinet Grotesk", sans-serif',
+            }}
+          >
+            Start searching →
+          </button>
+        </div>
+      )}
+
       {/* SCROLLABLE TABLE AREA */}
+      {leads.length > 0 && (
       <div style={{ flex: 1, overflowY: "auto", overflowX: "auto" }}>
         <table
           style={{
@@ -289,7 +368,7 @@ export default function LeadsPage() {
             </tr>
           </thead>
           <tbody>
-            {sampleLeads.map((lead) => {
+            {leads.map((lead) => {
               const src = sourceConfig[lead.source];
               const st = statusConfig[lead.status];
 
@@ -437,6 +516,7 @@ export default function LeadsPage() {
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 }
