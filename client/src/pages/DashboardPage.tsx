@@ -36,7 +36,7 @@ function StatCard({ label, value, change, positive }: typeof statCards[0]) {
         borderRadius: 10,
         padding: "16px 18px",
         transition: "box-shadow 0.15s",
-        boxShadow: hovered ? "0 1px 4px rgba(0,0,0,0.06)" : "none",
+        boxShadow: hovered ? "0 4px 12px rgba(0,0,0,0.07)" : "none",
       }}
     >
       <div
