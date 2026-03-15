@@ -1,0 +1,59 @@
+Still in src/pages/ChatPage.jsx, build the message rendering system for the conversation state. When showConversation is true (or messages array has content), the welcome state hides and instead the messages array is rendered as a list of chat bubbles.
+ 
+--- USER MESSAGE BUBBLE ---
+User messages align to the RIGHT side of the container. They are displayed as a flex row with flex-direction row-reverse (so avatar is on the right) and gap 10px.
+ 
+USER AVATAR: A 26x26px circle, background linear-gradient(135deg, #1A56DB, #60A5FA), display flex, align-items center, justify-content center, font-size 10px, font-weight 800, color white, flex-shrink 0. Shows the text "AJ".
+ 
+USER BUBBLE: max-width 70%, padding 11px 14px, background #0F172A, color white, font-size 13px, line-height 1.6, border-radius 8px with top-right corner set to 3px (so it is nearly square at the tail). Font Cabinet Grotesk.
+ 
+--- AI MESSAGE BUBBLE ---
+AI messages align to the LEFT side. They are a flex row (normal direction) with gap 10px.
+ 
+AI AVATAR: A 26x26px circle, background #0F172A, display flex, align-items center, justify-content center, font-size 14px, flex-shrink 0. Shows the spider emoji 🕷.
+ 
+AI BUBBLE: max-width 78%, padding 11px 14px, background white, border 1px solid #E8E8E4, color #18171A, font-size 13px, line-height 1.6, border-radius 8px with top-left corner set to 3px. Font Cabinet Grotesk.
+ 
+--- TYPING INDICATOR ---
+When the AI is thinking, show a special AI message with a typing indicator inside the bubble instead of text. The typing indicator is three small dots (each 5x5px, border-radius 50%, background #A8A6AE) displayed in a flex row with gap 4px and padding 4px 0. Each dot bounces using a CSS keyframe animation called "blink": at 0% and 80% and 100% the dot has opacity 0.2 and scale 0.8, at 40% it has opacity 1 and scale 1. Duration is 1.2 seconds, infinite. The second dot has animation-delay 0.2s and the third dot has animation-delay 0.4s. Define this keyframe in index.css.
+ 
+--- TOOL STATUS ROWS ---
+When an AI message includes tool calls being executed, show one or more tool status rows INSIDE the AI bubble, below the text. Each tool status row is: display flex, align-items center, gap 7px, padding 8px 12px, background white, border 1px solid #E8E8E4, border-radius 8px, font-size 11.5px, color #6B6870, margin-top 7px.
+ 
+A tool status row contains in order: a spinning loader circle (width 13px height 13px, border 1.5px solid #E8E8E4, border-top-color #1A56DB, border-radius 50%, animation spin 0.7s linear infinite — define the spin keyframe in index.css), then the status word "Running" in normal text, then a tool name tag (font DM Mono, 10px, background #F4F3EF, border 1px solid #E8E8E4, padding 1px 6px, border-radius 4px, color #18171A), then an arrow and domain in grey like "→ flutterwave.com".
+ 
+Queued tool rows look the same but have opacity 0.55.
+ 
+--- RESULTS CARD ---
+After an AI message, a results card can be shown below the bubble. The results card is a separate component in src/components/ResultsCard.jsx. It is: background white, border 1px solid #E8E8E4, border-radius 10px, overflow hidden, margin-top 8px, box-shadow 0 1px 4px rgba(0,0,0,0.06).
+ 
+CARD HEADER: display flex, align-items center, justify-content space-between, padding 10px 14px, border-bottom 1px solid #E8E8E4, background #FAFAF8. Left side shows: the source emoji, a bold title (e.g. "Flutterwave — Decision Makers"), and a source tag badge. Right side shows a "Filter" ghost button and an "↓ Export CSV" dark button.
+ 
+SOURCE TAG BADGES are small monospace labels with 9px font DM Mono, font-weight 600, padding 2px 6px, border-radius 3px:
+  LinkedIn: background #DBEAFE, color #1E40AF
+  Maps: background #FEF3C7, color #92400E
+  Website: background #EDE9FE, color #5B21B6
+  Instagram: background #FCE7F3, color #9D174D
+  Reddit: background #FEE2E2, color #991B1B
+  TikTok: background #F0FDF4, color #166534
+ 
+CARD TABLE: A full-width table with border-collapse collapse and min-width 700px (the card has overflow-x auto so it scrolls horizontally on narrow screens).
+ 
+TABLE HEADER ROW: Each th has font DM Mono, 9.5px, text-transform uppercase, letter-spacing 0.5px, color #A8A6AE, font-weight 500, padding 7px 12px, text-align left, border-bottom 1px solid #E8E8E4, background white.
+Column headers: Person  |  Title  |  Email  |  Status  |  (empty — for the action button)
+ 
+TABLE DATA ROWS: Each td has font-size 11.5px, padding 8px 12px, border-bottom 1px solid #FAFAF8, color #18171A, vertical-align middle. Rows alternate white background with a very subtle hover of #F4F3EF.
+ 
+PERSON CELL: display flex, align-items center, gap 8px. Left is a 24x24px circle (avatar), right is a div with the person name (12px bold #18171A) and their title below it (10px #A8A6AE, margin-top 1px).
+ 
+EMAIL CELL: The email address in font DM Mono, font-size 10.5px, color #1A56DB.
+ 
+STATUS BADGE CELL: Small inline badges, display inline-flex, align-items center, gap 3px, font DM Mono, 9.5px, font-weight 600, padding 2px 6px, border-radius 8px:
+  Valid: background #ECFDF5, color #059669
+  Risky: background #FFFBEB, color #D97706
+  Invalid: background #FEF2F2, color #DC2626
+  N/A (not found): background #F4F3EF, color #A8A6AE
+ 
+ACTION CELL: A small "View" ghost button, padding 3px 8px, font-size 10px.
+ 
+Add a sample conversation in the initial messages state so you can see how it looks: one user message ("Get me the decision makers at Flutterwave and find their emails") followed by one AI message with two tool rows and a results card showing 4 sample people.
