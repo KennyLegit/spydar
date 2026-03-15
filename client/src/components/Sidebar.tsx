@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useLocation, Link } from "wouter";
 
 type NavItemData = {
@@ -127,6 +128,12 @@ function MetaDot() {
 
 export default function Sidebar() {
   const [location] = useLocation();
+  const [creditBarWidth, setCreditBarWidth] = useState("0%");
+
+  useEffect(() => {
+    const t = setTimeout(() => setCreditBarWidth("59%"), 80);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <div
@@ -235,10 +242,11 @@ export default function Sidebar() {
             marginTop: 7,
           }}>
             <div style={{
-              width: "59%",
+              width: creditBarWidth,
               height: "100%",
               background: "linear-gradient(to right, #1A56DB, #60A5FA)",
               borderRadius: 1,
+              transition: "width 0.6s ease",
             }} />
           </div>
           <div style={{

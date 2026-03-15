@@ -1,0 +1,27 @@
+Do a complete review of the entire Spydar frontend and fix any remaining issues. Here is exactly what to check and fix:
+ 
+CHECK 1 — FONTS LOADING:
+Verify that Cabinet Grotesk and DM Mono are loading correctly from Google Fonts. All headings, body text, navigation labels, and button text should be in Cabinet Grotesk. All email addresses, codes, monospace numbers, and small metadata should be in DM Mono. If the fonts look like system fallbacks, re-check the @import in index.css.
+ 
+CHECK 2 — COLORS:
+The sidebar must be dark navy #0F172A — not black, not grey, specifically that dark blue-navy. The page background must be warm off-white #FAFAF8 — not stark white, not grey. The accent blue must be #1A56DB. If any of these are wrong, fix them.
+ 
+CHECK 3 — ACTIVE NAVIGATION STATE:
+When I click on Dashboard in the sidebar, the Dashboard nav item should become active (left blue border, white text, slightly lighter background). When I click My Leads, the My Leads item should become active. And so on for all 7 nav items. The active state should update instantly with no delay. If the active state is not updating correctly, fix the useLocation and comparison logic in Sidebar.jsx.
+ 
+CHECK 4 — LAYOUT DOES NOT SCROLL HORIZONTALLY:
+The app should never show a horizontal scrollbar on the outer window. The sidebar is fixed width. The main content area fills the rest. Nothing should overflow the viewport horizontally. Only the inner content areas (like the leads table wrapper or chat messages) should scroll internally.
+ 
+CHECK 5 — ALL 7 PAGES RENDER WITHOUT ERRORS:
+Navigate to every page by clicking all 7 sidebar links in order. Each one should render without any JavaScript console errors or white screens. If any page has an import error or missing component, fix it.
+ 
+CHECK 6 — BUTTONS ARE NOT STRETCHED:
+Buttons should only be as wide as their content (inline-flex, not block). The only buttons that should be full-width are the CTA buttons inside the pricing cards.
+ 
+CHECK 7 — TABLE OVERFLOW:
+The leads table and results table inside chat should have overflow-x: auto on their wrapper containers. When the viewport is narrow, these tables should scroll horizontally instead of breaking the layout.
+ 
+CHECK 8 — CREDITS BAR ANIMATION:
+When the sidebar credits pill first loads, the blue progress bar fill should animate from 0% to 59% over 0.6 seconds using a CSS transition on width. Add transition: width 0.6s ease to the fill element.
+ 
+After fixing all the above, do a final visual pass and describe any remaining issues you notice so I can address them.
