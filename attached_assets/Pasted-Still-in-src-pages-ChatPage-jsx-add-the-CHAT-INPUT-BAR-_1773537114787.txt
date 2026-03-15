@@ -1,0 +1,38 @@
+Still in src/pages/ChatPage.jsx, add the CHAT INPUT BAR that is pinned to the bottom of the page at all times. This input bar sits below the scrollable messages area and never scrolls away. It has padding: 14px 36px 20px, border-top: 1px solid #E8E8E4, background white, flex-shrink 0.
+ 
+The input bar contains two sections stacked vertically:
+ 
+--- SECTION 1: QUICK TOOL CHIPS ---
+A flex row, gap 5px, flex-wrap wrap, margin-bottom 9px.
+ 
+There are 7 chips in this order:
+  Chip 1: "🔗 LinkedIn"
+  Chip 2: "🗺️ Maps"
+  Chip 3: "🌐 Website"
+  Chip 4: "👽 Reddit"
+  Chip 5: "📸 Instagram"
+  Chip 6: "🎵 TikTok"
+  Chip 7: "✅ Validate Emails"
+ 
+Each chip: display flex, align-items center, gap 4px, padding 4px 9px, border-radius 14px, font-size 10.5px, font-weight 600, font-family Cabinet Grotesk, cursor pointer, border 1px solid #E8E8E4, background white, color #6B6870, transition all 0.12s.
+On hover: background #F4F3EF, border-color #D4D3CE.
+ACTIVE chip: background #0F172A, color white, border-color #0F172A.
+ 
+Store the active chip in useState. Default active chip is "🔗 LinkedIn". Clicking a chip makes it active. Only one chip can be active at a time.
+ 
+--- SECTION 2: INPUT ROW ---
+A flex row with gap 8px, align-items flex-end.
+ 
+TEXTAREA: flex 1, background #F4F3EF, border 1px solid #E8E8E4, border-radius 8px, padding 10px 14px, font-size 13px, font-family Cabinet Grotesk, color #18171A, resize none, min-height 44px, max-height 110px, outline none, line-height 1.5, transition border-color 0.14s. Placeholder text: "Paste a URL or describe what you want to find...". Placeholder color #A8A6AE. On focus: border-color #1A56DB, background white.
+ 
+The textarea auto-resizes as the user types. Add a handler on the input event that sets textarea height to auto then to scrollHeight, capped at 110px.
+ 
+Pressing Enter (without Shift held) submits the message. Pressing Shift+Enter inserts a new line. Handle this in the onKeyDown event.
+ 
+SEND BUTTON: width 42px, height 42px, background #0F172A, border none, border-radius 8px, cursor pointer, display flex, align-items center, justify-content center, font-size 15px, color white, transition all 0.12s, flex-shrink 0. Shows the right-pointing arrow character ➤. On hover: background #1A56DB. On click it also calls the sendMessage function.
+ 
+--- HINT LINE ---
+Below the input row: "Enter to send  ·  Shift+Enter for new line  ·  Paste any URL directly" in 10px, color #A8A6AE, margin-top 7px.
+ 
+--- SUBMIT LOGIC ---
+When a message is submitted (enter key or send button): if the textarea is empty, do nothing. Otherwise: add the user message to the messages array in state, clear the textarea, set showConversation to true so the welcome state disappears, then add a temporary AI "thinking" message. The thinking message shows three animated dots (described in the next prompt). After 1.5 seconds, replace the thinking message with a mock AI response so we can see the layout. The mock response text should be: "I received your query. The backend is not connected yet, but here is what the response will look like once it is."
