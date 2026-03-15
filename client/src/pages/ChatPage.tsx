@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import linkedinLogo from "@assets/linkedin_1773536770694.png";
 
 type Message = {
   id: number;
@@ -9,7 +10,7 @@ type Message = {
 const promptCards = [
   {
     icon: "",
-    imgSrc: "/images/linkedin.png",
+    imgSrc: linkedinLogo,
     title: "LinkedIn Lookup",
     description: "Get decision makers at Paystack",
     fill: "Get me the decision makers at Paystack with their emails",
