@@ -1,11 +1,57 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import linkedinLogo from "@assets/linkedin_1773536770694.png";
+import ResultsCard, { type LeadRow } from "@/components/ResultsCard";
+
+type ToolCall = {
+  id: number;
+  status: "running" | "queued";
+  label: string;
+  domain: string;
+};
+
+type ResultsCardData = {
+  source: "LinkedIn" | "Maps" | "Website" | "Instagram" | "Reddit" | "TikTok";
+  title: string;
+  rows: LeadRow[];
+};
 
 type Message = {
   id: number;
   role: "user" | "assistant" | "thinking";
   text: string;
+  toolCalls?: ToolCall[];
+  resultsCard?: ResultsCardData;
 };
+
+const sampleRows: LeadRow[] = [
+  { id: 1, name: "Olumide Soyombo",      title: "CEO",                    email: "o.soyombo@flutterwave.com",   status: "Valid" },
+  { id: 2, name: "Olatunde Amokeye",     title: "CTO",                    email: "t.amokeye@flutterwave.com",   status: "Valid" },
+  { id: 3, name: "Ini Ebong",            title: "Head of Partnerships",   email: "i.ebong@flutterwave.com",     status: "Risky" },
+  { id: 4, name: "Dotun Olowoporoku",    title: "VP Growth",              email: "",                             status: "N/A" },
+];
+
+const initialMessages: Message[] = [
+  {
+    id: 1,
+    role: "user",
+    text: "Get me the decision makers at Flutterwave and find their emails",
+  },
+  {
+    id: 2,
+    role: "assistant",
+    text: "Found 4 decision makers at Flutterwave. Running LinkedIn scrape and email verification now — this usually takes under 30 seconds.",
+    toolCalls: [
+      { id: 1, status: "running", label: "linkedin-scraper",    domain: "linkedin.com" },
+      { id: 2, status: "running", label: "email-finder",        domain: "hunter.io" },
+      { id: 3, status: "queued",  label: "email-validator",     domain: "zerobounce.net" },
+    ],
+    resultsCard: {
+      source: "LinkedIn",
+      title: "Flutterwave — Decision Makers",
+      rows: sampleRows,
+    },
+  },
+];
 
 const promptCards = [
   {
@@ -186,36 +232,197 @@ function WelcomeState({ onCardClick }: { onCardClick: (text: string) => void }) 
   );
 }
 
-function ThinkingDots() {
+function TypingIndicator() {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "2px 0" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 0" }}>
       {[0, 1, 2].map((i) => (
         <span
           key={i}
           style={{
-            width: 7,
-            height: 7,
+            width: 5,
+            height: 5,
             borderRadius: "50%",
             background: "#A8A6AE",
             display: "inline-block",
-            animation: `spydar-pulse 1.2s ease-in-out ${i * 0.2}s infinite`,
+            animation: `blink 1.2s ease-in-out ${i * 0.2}s infinite`,
           }}
         />
       ))}
-      <style>{`
-        @keyframes spydar-pulse {
-          0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
-          40% { transform: scale(1); opacity: 1; }
-        }
-      `}</style>
+    </div>
+  );
+}
+
+function ToolStatusRow({ tool }: { tool: ToolCall }) {
+  const isQueued = tool.status === "queued";
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 7,
+        padding: "8px 12px",
+        background: "#FFFFFF",
+        border: "1px solid #E8E8E4",
+        borderRadius: 8,
+        fontSize: 11.5,
+        color: "#6B6870",
+        marginTop: 7,
+        opacity: isQueued ? 0.55 : 1,
+        fontFamily: '"Cabinet Grotesk", sans-serif',
+      }}
+    >
+      <span
+        style={{
+          width: 13,
+          height: 13,
+          border: "1.5px solid #E8E8E4",
+          borderTopColor: "#1A56DB",
+          borderRadius: "50%",
+          display: "inline-block",
+          flexShrink: 0,
+          animation: isQueued ? "none" : "spin 0.7s linear infinite",
+        }}
+      />
+      <span>{isQueued ? "Queued" : "Running"}</span>
+      <span
+        style={{
+          fontFamily: '"DM Mono", monospace',
+          fontSize: 10,
+          background: "#F4F3EF",
+          border: "1px solid #E8E8E4",
+          padding: "1px 6px",
+          borderRadius: 4,
+          color: "#18171A",
+        }}
+      >
+        {tool.label}
+      </span>
+      <span style={{ color: "#A8A6AE" }}>→ {tool.domain}</span>
+    </div>
+  );
+}
+
+function UserBubble({ text }: { text: string }) {
+  return (
+    <div
+      data-testid="bubble-user"
+      style={{
+        display: "flex",
+        flexDirection: "row-reverse",
+        gap: 10,
+        alignItems: "flex-start",
+      }}
+    >
+      {/* Avatar */}
+      <div
+        style={{
+          width: 26,
+          height: 26,
+          borderRadius: "50%",
+          background: "linear-gradient(135deg, #1A56DB, #60A5FA)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: 10,
+          fontWeight: 800,
+          color: "#FFFFFF",
+          flexShrink: 0,
+        }}
+      >
+        AJ
+      </div>
+      {/* Bubble */}
+      <div
+        style={{
+          maxWidth: "70%",
+          padding: "11px 14px",
+          background: "#0F172A",
+          color: "#FFFFFF",
+          fontSize: 13,
+          lineHeight: 1.6,
+          borderRadius: "8px 3px 8px 8px",
+          fontFamily: '"Cabinet Grotesk", sans-serif',
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
+}
+
+function AssistantBubble({ message }: { message: Message }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column" }}>
+      <div
+        data-testid={message.role === "thinking" ? "bubble-thinking" : "bubble-assistant"}
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          gap: 10,
+          alignItems: "flex-start",
+        }}
+      >
+        {/* Avatar */}
+        <div
+          style={{
+            width: 26,
+            height: 26,
+            borderRadius: "50%",
+            background: "#0F172A",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 14,
+            flexShrink: 0,
+          }}
+        >
+          🕷
+        </div>
+        {/* Bubble */}
+        <div
+          style={{
+            maxWidth: "78%",
+            padding: "11px 14px",
+            background: "#FFFFFF",
+            border: "1px solid #E8E8E4",
+            color: "#18171A",
+            fontSize: 13,
+            lineHeight: 1.6,
+            borderRadius: "3px 8px 8px 8px",
+            fontFamily: '"Cabinet Grotesk", sans-serif',
+          }}
+        >
+          {message.role === "thinking" ? (
+            <TypingIndicator />
+          ) : (
+            <>
+              <span>{message.text}</span>
+              {message.toolCalls && message.toolCalls.map((tool) => (
+                <ToolStatusRow key={tool.id} tool={tool} />
+              ))}
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Results card rendered OUTSIDE / below the bubble row */}
+      {message.resultsCard && (
+        <div style={{ paddingLeft: 36 }}>
+          <ResultsCard
+            source={message.resultsCard.source}
+            title={message.resultsCard.title}
+            rows={message.resultsCard.rows}
+          />
+        </div>
+      )}
     </div>
   );
 }
 
 export default function ChatPage() {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [inputValue, setInputValue] = useState("");
-  const [showConversation, setShowConversation] = useState(false);
+  const [showConversation, setShowConversation] = useState(true);
   const [activeChip, setActiveChip] = useState("🔗 LinkedIn");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -253,15 +460,14 @@ export default function ChatPage() {
     setShowConversation(true);
     setInputValue("");
 
-    // Reset textarea height
     if (textareaRef.current) {
       textareaRef.current.style.height = "44px";
     }
 
-    // Replace thinking with mock response after 1.5s
     setTimeout(() => {
-      const mockText = mockResponses[activeChip] ??
-        "✅ Search complete. I found relevant results based on your query. Leads have been extracted and are ready for export.";
+      const mockText =
+        mockResponses[activeChip] ??
+        "✅ Search complete. Leads have been extracted and are ready for export.";
       setMessages((prev) =>
         prev.map((m) =>
           m.id === thinkingId ? { ...m, role: "assistant", text: mockText } : m
@@ -300,37 +506,19 @@ export default function ChatPage() {
           padding: "28px 36px",
           display: "flex",
           flexDirection: "column",
-          gap: 24,
+          gap: 20,
         }}
       >
         {isEmpty ? (
           <WelcomeState onCardClick={handleCardClick} />
         ) : (
-          messages.map((msg) => (
-            <div
-              key={msg.id}
-              style={{
-                display: "flex",
-                justifyContent: msg.role === "user" ? "flex-end" : "flex-start",
-              }}
-            >
-              <div
-                style={{
-                  maxWidth: "72%",
-                  padding: "10px 14px",
-                  borderRadius: msg.role === "user" ? "12px 12px 3px 12px" : "12px 12px 12px 3px",
-                  background: msg.role === "user" ? "#0F172A" : "#FFFFFF",
-                  color: msg.role === "user" ? "#FFFFFF" : "#18171A",
-                  fontSize: 13,
-                  lineHeight: 1.55,
-                  border: msg.role !== "user" ? "1px solid #E8E8E4" : "none",
-                  fontFamily: '"Cabinet Grotesk", sans-serif',
-                }}
-              >
-                {msg.role === "thinking" ? <ThinkingDots /> : msg.text}
-              </div>
-            </div>
-          ))
+          messages.map((msg) =>
+            msg.role === "user" ? (
+              <UserBubble key={msg.id} text={msg.text} />
+            ) : (
+              <AssistantBubble key={msg.id} message={msg} />
+            )
+          )
         )}
         <div ref={messagesEndRef} />
       </div>
@@ -345,7 +533,7 @@ export default function ChatPage() {
           padding: "14px 36px 20px",
         }}
       >
-        {/* SECTION 1: QUICK TOOL CHIPS */}
+        {/* QUICK TOOL CHIPS */}
         <div
           data-testid="tool-chips"
           style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 9 }}
@@ -391,7 +579,7 @@ export default function ChatPage() {
           })}
         </div>
 
-        {/* SECTION 2: INPUT ROW */}
+        {/* INPUT ROW */}
         <div style={{ display: "flex", gap: 8, alignItems: "flex-end" }}>
           <textarea
             ref={textareaRef}
@@ -458,7 +646,7 @@ export default function ChatPage() {
             fontFamily: '"Cabinet Grotesk", sans-serif',
           }}
         >
-          Enter to send  ·  Shift+Enter for new line  ·  Paste any URL directly
+          Enter to send · Shift+Enter for new line · Paste any URL directly
         </div>
       </div>
     </div>

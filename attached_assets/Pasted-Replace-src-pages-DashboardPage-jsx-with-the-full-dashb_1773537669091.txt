@@ -1,0 +1,71 @@
+Replace src/pages/DashboardPage.jsx with the full dashboard page. This page is a flex column with flex 1, overflow-y auto, padding 28px 36px, background #FAFAF8.
+ 
+--- GREETING ---
+At the very top: an h2 tag with the text "Good morning, Ade 👋" in font Cabinet Grotesk, 21px, font-weight 800, letter-spacing -0.4px, color #18171A, margin-bottom 4px.
+Below it: a p tag "Here's a snapshot of your leads and scraping activity." in 13px, color #6B6870.
+The entire greeting section has margin-bottom 24px.
+ 
+--- STAT CARDS GRID ---
+A grid with display grid, grid-template-columns repeat(4, 1fr), gap 10px, margin-bottom 24px.
+ 
+Each stat card: background white, border 1px solid #E8E8E4, border-radius 10px, padding 16px 18px, transition box-shadow 0.15s. On hover: box-shadow 0 1px 4px rgba(0,0,0,0.06).
+ 
+Inside each card from top to bottom:
+  LABEL: font DM Mono, 10px, font-weight 700, color #A8A6AE, text-transform uppercase, letter-spacing 0.6px, margin-bottom 7px.
+  VALUE: font DM Mono, font-size 26px, font-weight 800 (or bold), color #18171A, letter-spacing -1px, margin-bottom 4px.
+  CHANGE: font-size 11px, font-weight 600. Green (#059669) for positive change, Red (#DC2626) for negative.
+ 
+The 4 stat cards:
+  Card 1 — label: "TOTAL LEADS", value: "847", change: "↑ +64 this week" (green)
+  Card 2 — label: "EMAILS VERIFIED", value: "612", change: "↑ 72% valid rate" (green)
+  Card 3 — label: "CREDITS USED", value: "1,760", change: "↓ 1,240 remaining" (red)
+  Card 4 — label: "SESSIONS RUN", value: "38", change: "↑ +5 today" (green)
+ 
+--- TWO-COLUMN PANEL GRID ---
+Below the stat cards: display grid, grid-template-columns 1.5fr 1fr, gap 12px, margin-bottom 20px.
+ 
+BOTH PANELS share this base style: background white, border 1px solid #E8E8E4, border-radius 10px, overflow hidden.
+ 
+EACH PANEL has a header section: padding 13px 16px, border-bottom 1px solid #E8E8E4, display flex, align-items center, justify-content space-between. Title: 12.5px font-weight 700 color #18171A.
+ 
+LEFT PANEL — "Recent Activity":
+Header: title "Recent Activity" + a small "View all" ghost button (background transparent, border 1px solid #E8E8E4, color #6B6870, font-size 11px, padding 4px 10px, border-radius 5px).
+Body: padding 0 16px. Five activity rows. Each row: display flex, align-items center, gap 10px, padding 10px 0, border-bottom 1px solid #E8E8E4. Last row has no border.
+ 
+Each activity row contains:
+  ICON BOX: 28x28px, border-radius 7px, display flex, align-items center, justify-content center, font-size 13px, flex-shrink 0. Background color varies per item.
+  INFO: flex 1. Title line: 11.5px, font-weight 600, color #18171A, margin-bottom 1px. Sub line: 10.5px, color #A8A6AE.
+  COUNT: font DM Mono, 11px, color #6B6870, font-weight 500.
+ 
+The 5 activity rows:
+  Row 1: icon 🔗 on background #DBEAFE, title "LinkedIn — Flutterwave Decision Makers", sub "2 hours ago · Completed", count "34 leads"
+  Row 2: icon 🗺️ on background #FEF3C7, title "Google Maps — Dentists Victoria Island", sub "5 hours ago · Completed", count "78 biz"
+  Row 3: icon 📸 on background #FCE7F3, title "Instagram — #saas founders", sub "1 day ago · Completed", count "52 profiles"
+  Row 4: icon ✅ on background #ECFDF5, title "Email Validation — 120 emails", sub "2 days ago · 89 valid", count "89 valid"
+  Row 5: icon 👽 on background #FEE2E2, title "Reddit — CRM frustration", sub "3 days ago · Completed", count "41 posts"
+ 
+RIGHT PANEL — "Leads by Source":
+Header: just the title "Leads by Source" with no right-side button.
+Body: padding 0 16px. Five source rows. Each row: display flex, align-items center, gap 10px, padding 9px 0, border-bottom 1px solid #E8E8E4. Last row has no border.
+ 
+Each source row contains:
+  EMOJI: font-size 13px.
+  NAME: 11.5px font-weight 500 color #18171A, flex 1.
+  BAR TRACK: width 72px, height 3px, background #D4D3CE, border-radius 2px, overflow hidden. Inside: a fill div at the percentage width, background #1A56DB, height 100%, border-radius 2px.
+  PERCENTAGE: font DM Mono, 10px, color #A8A6AE, width 28px, text-align right.
+ 
+The 5 source rows:
+  🔗 LinkedIn — 72%
+  🗺️ Google Maps — 51%
+  🌐 Website — 38%
+  📸 Instagram — 24%
+  👽 Reddit — 16%
+ 
+--- BOTTOM CALL-TO-ACTION BANNER ---
+Below the two-column grid: a banner div with background #0F172A, border-radius 10px, padding 20px 24px, display flex, align-items center, gap 20px, max-width 640px, position relative, overflow hidden.
+ 
+Add a decorative spider emoji 🕷 as a pseudo-element or absolutely positioned div: position absolute, right 20px, top 50%, transform translateY(-50%), font-size 56px, opacity 0.06, pointer-events none, user-select none.
+ 
+Left side (flex 1): Title "Ready to find more leads?" in 14px, font-weight 800, color white, margin-bottom 3px. Subtitle "1,240 credits left · Start a new Spydar search" in 11.5px, color rgba(255,255,255,0.45).
+ 
+Right side: A button "Start searching →" with background #1A56DB, color white, font-size 12px, font-weight 600, padding 9px 18px, border-radius 5px, border none, cursor pointer, font-family Cabinet Grotesk, transition background 0.12s. On hover background #1247C0. Clicking navigates to /.
