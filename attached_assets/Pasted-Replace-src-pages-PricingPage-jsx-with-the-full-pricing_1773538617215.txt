@@ -1,0 +1,82 @@
+Replace src/pages/PricingPage.jsx with the full pricing and billing page. This page is a flex column, flex 1, overflow-y auto, padding 28px 36px, background #FAFAF8.
+ 
+--- PAGE HEADER ---
+h2: "Plans & Billing" in Cabinet Grotesk, 19px, font-weight 800, letter-spacing -0.3px, color #18171A, margin-bottom 4px.
+p: "You're on Growth. Upgrade anytime, cancel anytime, no questions asked." in 12.5px, color #6B6870.
+margin-bottom 22px on the header section.
+ 
+--- BILLING TOGGLE ---
+A flex row, align-items center, gap 9px, margin-bottom 24px.
+ 
+"Monthly" label: font-size 12.5px, font-weight 700, color #18171A (always bold when active). When yearly is selected, this label gets color #6B6870 and font-weight 500.
+ 
+TOGGLE SWITCH: A div, width 36px, height 20px, background #1A56DB (when on/yearly selected) or #D4D3CE (when off/monthly), border-radius 10px, position relative, cursor pointer, transition background 0.2s.
+Inside: a circle div, width 14px, height 14px, border-radius 50%, background white, position absolute, top 3px, transition transform 0.2s, box-shadow 0 1px 3px rgba(0,0,0,0.15).
+When OFF (monthly): circle left is 3px.
+When ON (yearly): circle has transform translateX(16px).
+Use useState to track isYearly (default false = monthly).
+ 
+"Yearly" label: same style logic as Monthly but inverted.
+ 
+"Save 20%" chip: font-size 10px, font-weight 700, background #ECFDF5, color #059669, padding 2px 8px, border-radius 8px.
+ 
+--- PRICING CARDS GRID ---
+display grid, grid-template-columns repeat(4, 1fr), gap 10px, margin-bottom 24px.
+ 
+BASE CARD STYLE: background white, border 1px solid #E8E8E4, border-radius 10px, padding 18px, position relative, transition all 0.15s. On hover: box-shadow 0 4px 20px rgba(0,0,0,0.07), transform translateY(-2px).
+ 
+FEATURED CARD (Growth): border-color #1A56DB, background #EEF3FF.
+It also has a "Most Popular" badge: position absolute, top -9px, left 50%, transform translateX(-50%), font-size 9px, font-weight 800, background #1A56DB, color white, padding 3px 10px, border-radius 8px, white-space nowrap.
+ 
+INSIDE EACH CARD from top to bottom:
+  PLAN NAME: 10px, font-weight 800, text-transform uppercase, letter-spacing 0.8px, color #A8A6AE, margin-bottom 7px.
+  PRICE: font DM Mono, font-size 26px, font-weight 500, color #18171A, letter-spacing -1px, margin-bottom 2px. After the dollar amount, show "/mo" in font Cabinet Grotesk, 13px, color #A8A6AE, font-weight 400. When isYearly is true, calculate and show the yearly monthly equivalent (yearly price divided by 12, rounded).
+  CREDITS LINE: font-size 11px, color #A8A6AE, margin-bottom 14px.
+  CTA BUTTON: width 100%, justify-content center, margin-bottom 14px. See button variant per plan below.
+  DIVIDER: height 1px, background #E8E8E4, margin 12px 0.
+  FEATURE LIST: multiple feature lines each: font-size 11.5px, color #6B6870, margin-bottom 6px, display flex, gap 5px, line-height 1.4. Features with a checkmark (✓ in #1A56DB, font-weight 800, font-size 11px, flex-shrink 0, margin-top 1px). Unavailable features use a dash (– in #A8A6AE) and text color #A8A6AE.
+ 
+THE FOUR PLANS IN DETAIL:
+ 
+PLAN 1 — FREE:
+  Name: "FREE"
+  Price: $0/mo (yearly: $0)
+  Credits: "100 credits/month"
+  Button: ghost button text "Current" (this is the non-current display — for demonstration; in reality Growth is current)
+  Features (checkmark): All scrapers (5 results max), 7-day history
+  Features (dash): No CSV export, No bulk upload, No email validation
+ 
+PLAN 2 — STARTER:
+  Name: "STARTER"
+  Price: $9/mo (yearly: $7/mo, billed $79/year)
+  Credits: "2,000 credits/month"
+  Button: ghost button text "Upgrade →"
+  Features (checkmark): 50 results per query, CSV & JSON export, 30-day history, 300 email validations/mo
+  Features (dash): No bulk upload, No scheduled scrapes
+ 
+PLAN 3 — GROWTH (FEATURED/CURRENT):
+  Name: "GROWTH"
+  Price: $29/mo (yearly: $23/mo, billed $278/year)
+  Credits: "8,000 credits/month"
+  Button: accent button (background #1A56DB, color white) text "Current Plan ✓" — this button is not clickable, just shows status
+  Features (checkmark): 200 results per query, Bulk CSV upload, Scheduled scrapes, Hashtag scraping, 1,500 email validations/mo
+ 
+PLAN 4 — PRO:
+  Name: "PRO"
+  Price: $59/mo (yearly: $47/mo, billed $566/year)
+  Credits: "20,000 credits · 3 seats"
+  Button: dark button (background #0F172A, color white) text "Upgrade →"
+  Features (checkmark): 500 results per query, 3 team seats, API access + webhooks, White-label exports, Dedicated Slack support
+ 
+--- YOUR SUBSCRIPTION SECTION ---
+Below the pricing grid. max-width 440px.
+ 
+Section title: "Your Subscription" in 13px, font-weight 800, color #18171A, margin-bottom 11px.
+ 
+Subscription card: background white, border 1px solid #E8E8E4, border-radius 10px, padding 14px 18px, display flex, align-items center, gap 14px, margin-bottom 10px.
+  Left (flex 1): "Growth Plan" in 13px, font-weight 800, color #18171A, margin-bottom 2px. Below: "$29/month  ·  renews Apr 10, 2026" in DM Mono, 11px, color #A8A6AE.
+  Right: "Active" badge — font-size 10px, font-weight 700, background #ECFDF5, color #059669, padding 3px 9px, border-radius 8px.
+ 
+Below the card: two buttons in a row with gap 7px.
+  "View invoices" ghost button.
+  "Cancel plan" button: background #FEF2F2, color #DC2626, border 1px solid #FECACA, font-size 11px, padding 5px 11px, border-radius 5px.

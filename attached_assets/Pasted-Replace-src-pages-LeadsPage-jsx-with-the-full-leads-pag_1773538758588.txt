@@ -1,0 +1,127 @@
+Replace src/pages/LeadsPage.jsx with the full leads page. This page is a flex column, flex 1, overflow hidden, background #FAFAF8.
+ 
+--- STICKY TOOLBAR ---
+A toolbar div: flex-shrink 0, padding 13px 20px, border-bottom 1px solid #E8E8E4, background white, display flex, align-items center, gap 8px, flex-wrap wrap.
+ 
+SEARCH INPUT: flex 1, max-width 300px, background #F4F3EF, border 1px solid #E8E8E4, border-radius 5px, padding 6px 11px, font-size 12.5px, font-family Cabinet Grotesk, color #18171A, outline none, transition border-color 0.14s. Placeholder: "🔍  Search by name, email, company..." Placeholder color #A8A6AE. On focus: border-color #1A56DB, background white.
+ 
+FILTER CHIPS (5 total, display inline-flex, after the search input): Each chip is padding 5px 10px, border-radius 14px, font-size 11px, font-weight 600, font-family Cabinet Grotesk, border 1px solid #E8E8E4, background white, color #6B6870, cursor pointer, transition all 0.12s. On hover: background #F4F3EF. ACTIVE chip: background #0F172A, color white, border-color #0F172A.
+ 
+The 5 filter chips:
+  "All (847)" — active by default
+  "✓ Valid email"
+  "🔗 LinkedIn"
+  "🗺️ Maps"
+  "C-Suite"
+ 
+Only one filter chip can be active at a time. Store active filter in useState.
+ 
+RIGHT SIDE of toolbar (margin-left auto, display flex, gap 7px):
+  "Filter ▾" ghost button: background transparent, border 1px solid #E8E8E4, color #6B6870, font-size 11px, font-weight 600, padding 5px 11px, border-radius 5px, cursor pointer.
+  "↓ Export CSV" dark button: background #0F172A, color white, font-size 11px, font-weight 600, padding 5px 11px, border-radius 5px, border none, cursor pointer.
+ 
+--- SCROLLABLE TABLE AREA ---
+Below the toolbar: a div with flex 1, overflow-y auto.
+ 
+Inside: a table with width 100%, border-collapse collapse, min-width 820px (the outer div has overflow-x auto to handle horizontal scroll on narrow screens).
+ 
+TABLE HEAD: Sticky (position sticky, top 0, z-index 1). Each th: font DM Mono, 9.5px, text-transform uppercase, letter-spacing 0.5px, color #A8A6AE, font-weight 500, padding 9px 14px, text-align left, border-bottom 1px solid #E8E8E4, background white, white-space nowrap.
+ 
+Column headers in order:
+  Checkbox column (width 36px): contains a master checkbox input element
+  "Person"
+  "Email"
+  "Phone"
+  "Company"
+  "Source"
+  "Status"
+  "Added"
+ 
+TABLE BODY: Each tr: on hover all its td elements get background #F4F3EF (use CSS tr:hover td rule).
+Each td: font-size 12px, padding 9px 14px, border-bottom 1px solid #FAFAF8, color #18171A, vertical-align middle.
+ 
+CHECKBOX CELL: A checkbox input with accent-color #1A56DB, width 13px, height 13px, cursor pointer.
+ 
+PERSON CELL: display flex, align-items center, gap 8px. Left: a 28x28px circle (avatar), display flex, align-items center, justify-content center, font-size 9px, font-weight 800, color white, flex-shrink 0. Right: a div with person name on top (12.5px, font-weight 600, color #18171A) and job title below (10px, color #A8A6AE, margin-top 1px).
+ 
+EMAIL CELL: The email address shown in font DM Mono, 10.5px, color #1A56DB. If no email found, show "—" in #A8A6AE, font-style italic.
+ 
+PHONE CELL: Phone number in DM Mono, 10.5px, color #6B6870. If no phone, show "—" in #A8A6AE.
+ 
+COMPANY CELL: Company name in 12px, font-weight 600, color #18171A.
+ 
+SOURCE CELL: A colored source tag badge (same styles as defined in Prompt 07).
+ 
+STATUS CELL: A colored status badge (same Valid/Risky/Invalid styles as Prompt 07).
+ 
+ADDED CELL: Time ago text in DM Mono, 10px, color #A8A6AE.
+ 
+Populate the table with these 5 sample rows:
+  Row 1: avatar "OA" (background #1A56DB), name "Olugbenga Agboola", title "CEO & Co-founder", email "gb@flutterwave.com", phone "+234 801 234 5678", company "Flutterwave", source LinkedIn, status Valid, added "2h ago"
+  Row 2: avatar "MD" (background #059669), name "Mamadou Diallo", title "VP West Africa", email "m.diallo@flutterwave.com", phone "—", company "Flutterwave", source LinkedIn, status Valid, added "2h ago"
+  Row 3: avatar "JA" (background #D97706), name "James Akintunde", title "Head of Marketing", email "j.akintunde@moove.io", phone "—", company "Moove Africa", source Website, status Valid, added "5h ago"
+  Row 4: avatar "NK" (background #7C3AED), name "Nadia Kamara", title "Co-founder & COO", email "nadia@paystack.com", phone "+234 802 987 6543", company "Paystack", source LinkedIn, status Risky, added "1d ago"
+  Row 5: avatar "EL" (background #DC2626), name "Emeka Lawal", title "Director of Sales", email not found (show dash), phone "—", company "Kuda Bank", source Maps, status Invalid, added "2d ago"Replace src/pages/LeadsPage.jsx with the full leads page. This page is a flex column, flex 1, overflow hidden, background #FAFAF8.
+ 
+--- STICKY TOOLBAR ---
+A toolbar div: flex-shrink 0, padding 13px 20px, border-bottom 1px solid #E8E8E4, background white, display flex, align-items center, gap 8px, flex-wrap wrap.
+ 
+SEARCH INPUT: flex 1, max-width 300px, background #F4F3EF, border 1px solid #E8E8E4, border-radius 5px, padding 6px 11px, font-size 12.5px, font-family Cabinet Grotesk, color #18171A, outline none, transition border-color 0.14s. Placeholder: "🔍  Search by name, email, company..." Placeholder color #A8A6AE. On focus: border-color #1A56DB, background white.
+ 
+FILTER CHIPS (5 total, display inline-flex, after the search input): Each chip is padding 5px 10px, border-radius 14px, font-size 11px, font-weight 600, font-family Cabinet Grotesk, border 1px solid #E8E8E4, background white, color #6B6870, cursor pointer, transition all 0.12s. On hover: background #F4F3EF. ACTIVE chip: background #0F172A, color white, border-color #0F172A.
+ 
+The 5 filter chips:
+  "All (847)" — active by default
+  "✓ Valid email"
+  "🔗 LinkedIn"
+  "🗺️ Maps"
+  "C-Suite"
+ 
+Only one filter chip can be active at a time. Store active filter in useState.
+ 
+RIGHT SIDE of toolbar (margin-left auto, display flex, gap 7px):
+  "Filter ▾" ghost button: background transparent, border 1px solid #E8E8E4, color #6B6870, font-size 11px, font-weight 600, padding 5px 11px, border-radius 5px, cursor pointer.
+  "↓ Export CSV" dark button: background #0F172A, color white, font-size 11px, font-weight 600, padding 5px 11px, border-radius 5px, border none, cursor pointer.
+ 
+--- SCROLLABLE TABLE AREA ---
+Below the toolbar: a div with flex 1, overflow-y auto.
+ 
+Inside: a table with width 100%, border-collapse collapse, min-width 820px (the outer div has overflow-x auto to handle horizontal scroll on narrow screens).
+ 
+TABLE HEAD: Sticky (position sticky, top 0, z-index 1). Each th: font DM Mono, 9.5px, text-transform uppercase, letter-spacing 0.5px, color #A8A6AE, font-weight 500, padding 9px 14px, text-align left, border-bottom 1px solid #E8E8E4, background white, white-space nowrap.
+ 
+Column headers in order:
+  Checkbox column (width 36px): contains a master checkbox input element
+  "Person"
+  "Email"
+  "Phone"
+  "Company"
+  "Source"
+  "Status"
+  "Added"
+ 
+TABLE BODY: Each tr: on hover all its td elements get background #F4F3EF (use CSS tr:hover td rule).
+Each td: font-size 12px, padding 9px 14px, border-bottom 1px solid #FAFAF8, color #18171A, vertical-align middle.
+ 
+CHECKBOX CELL: A checkbox input with accent-color #1A56DB, width 13px, height 13px, cursor pointer.
+ 
+PERSON CELL: display flex, align-items center, gap 8px. Left: a 28x28px circle (avatar), display flex, align-items center, justify-content center, font-size 9px, font-weight 800, color white, flex-shrink 0. Right: a div with person name on top (12.5px, font-weight 600, color #18171A) and job title below (10px, color #A8A6AE, margin-top 1px).
+ 
+EMAIL CELL: The email address shown in font DM Mono, 10.5px, color #1A56DB. If no email found, show "—" in #A8A6AE, font-style italic.
+ 
+PHONE CELL: Phone number in DM Mono, 10.5px, color #6B6870. If no phone, show "—" in #A8A6AE.
+ 
+COMPANY CELL: Company name in 12px, font-weight 600, color #18171A.
+ 
+SOURCE CELL: A colored source tag badge (same styles as defined in Prompt 07).
+ 
+STATUS CELL: A colored status badge (same Valid/Risky/Invalid styles as Prompt 07).
+ 
+ADDED CELL: Time ago text in DM Mono, 10px, color #A8A6AE.
+ 
+Populate the table with these 5 sample rows:
+  Row 1: avatar "OA" (background #1A56DB), name "Olugbenga Agboola", title "CEO & Co-founder", email "gb@flutterwave.com", phone "+234 801 234 5678", company "Flutterwave", source LinkedIn, status Valid, added "2h ago"
+  Row 2: avatar "MD" (background #059669), name "Mamadou Diallo", title "VP West Africa", email "m.diallo@flutterwave.com", phone "—", company "Flutterwave", source LinkedIn, status Valid, added "2h ago"
+  Row 3: avatar "JA" (background #D97706), name "James Akintunde", title "Head of Marketing", email "j.akintunde@moove.io", phone "—", company "Moove Africa", source Website, status Valid, added "5h ago"
+  Row 4: avatar "NK" (background #7C3AED), name "Nadia Kamara", title "Co-founder & COO", email "nadia@paystack.com", phone "+234 802 987 6543", company "Paystack", source LinkedIn, status Risky, added "1d ago"
+  Row 5: avatar "EL" (background #DC2626), name "Emeka Lawal", title "Director of Sales", email not found (show dash), phone "—", company "Kuda Bank", source Maps, status Invalid, added "2d ago"
