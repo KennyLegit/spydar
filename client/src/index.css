@@ -264,7 +264,8 @@ html, body, #root {
   to { transform: rotate(360deg); }
 }
 
-.leads-search:focus {
+.leads-search:focus,
+.validator-search:focus {
   border-color: #1A56DB !important;
   background: #FFFFFF !important;
   outline: none !important;
