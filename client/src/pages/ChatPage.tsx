@@ -8,7 +8,8 @@ type Message = {
 
 const promptCards = [
   {
-    icon: "🔗",
+    icon: "",
+    imgSrc: "/images/linkedin.png",
     title: "LinkedIn Lookup",
     description: "Get decision makers at Paystack",
     fill: "Get me the decision makers at Paystack with their emails",
@@ -35,11 +36,13 @@ const promptCards = [
 
 function PromptCard({
   icon,
+  imgSrc,
   title,
   description,
   onClick,
 }: {
   icon: string;
+  imgSrc?: string;
   title: string;
   description: string;
   onClick: () => void;
@@ -65,7 +68,15 @@ function PromptCard({
         transform: hovered ? "translateY(-1px)" : "translateY(0)",
       }}
     >
-      <span style={{ fontSize: 17, display: "block", marginBottom: 5 }}>{icon}</span>
+      {imgSrc ? (
+        <img
+          src={imgSrc}
+          alt={title}
+          style={{ width: 17, height: 17, display: "block", marginBottom: 5, borderRadius: 3, objectFit: "contain" }}
+        />
+      ) : (
+        <span style={{ fontSize: 17, display: "block", marginBottom: 5 }}>{icon}</span>
+      )}
       <div style={{ fontSize: 12, fontWeight: 700, color: "#18171A", marginBottom: 2 }}>
         {title}
       </div>
