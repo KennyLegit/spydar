@@ -1,0 +1,45 @@
+I want to add a new feature to Spydar called Pitch Emails. This is a dedicated AI-powered email writing tool for cold outreach to decision makers. Here is everything you need to build:
+STEP 1 — ADD TO SIDEBAR:
+In Sidebar.jsx, add a new nav item between "Email Validator" and the Account divider. The item is:
+✉️  Pitch Emails  — links to /pitch
+It follows the exact same nav item styling as all other items. No badge needed.
+STEP 2 — ADD TO LEADS TABLE:
+In LeadsPage.jsx, add one more column to the leads table. The column header is empty. For each data row, add a small button: "✉️ Pitch" with background transparent, border 1px solid #E8E8E4, color #1A56DB, font-size 10px, font-weight 600, padding 3px 9px, border-radius 5px, cursor pointer. When clicked, it navigates to /pitch?name=NAME&title=TITLE&company=COMPANY&email=EMAIL — passing that person's data as URL query parameters.
+STEP 3 — ADD ROUTE:
+In App.jsx, add a new route: path="/pitch" renders PitchPage.
+Create the placeholder file src/pages/PitchPage.jsx for now.
+STEP 4 — BUILD PitchPage.jsx:
+This is the full Pitch Emails page. It is a flex column, flex 1, overflow hidden, background #FAFAF8.
+The page has three columns side by side (display flex, flex-direction row, flex 1, overflow hidden):
+LEFT COLUMN — Recipient Panel (width 260px, flex-shrink 0, border-right 1px solid #E8E8E4, background white, overflow-y auto):
+Header: "Recipient" in 12px, font-weight 800, color #18171A, padding 16px 16px 10px, border-bottom 1px solid #E8E8E4.
+If the page was opened from a lead (URL has query params), pre-fill a recipient card at the top of the list showing: person avatar circle (initials, background #1A56DB), name bold, title and company in grey below, email in DM Mono blue. The card has background #EEF3FF, border 1px solid #DBEAFE, border-radius 8px, padding 12px, margin 12px.
+Below the pre-filled card (or at top if no query params), a section labelled "Select from leads" in 10px uppercase DM Mono grey. Show a scrollable mini-list of all 5 sample leads from the database. Each mini-row: display flex, align-items center, gap 8px, padding 7px 12px, cursor pointer, border-radius 5px, transition background 0.12s. On hover: background #F4F3EF. Selected: background #EEF3FF. Shows avatar circle (24px), name (12px bold), company (10px grey). Clicking a row selects that person as the recipient.
+MIDDLE COLUMN — Chat Area (flex 1, display flex, flex-direction column, overflow hidden):
+This is a self-contained AI chatbox. It has:
+TOP BAR: padding 14px 20px, border-bottom 1px solid #E8E8E4, background white, display flex, align-items center, justify-content space-between. Left: "✉️ Pitch Writer" in 13px, font-weight 700. Right: A pitch type selector — 4 pill buttons in a row: "💼 Job App", "🚀 Product", "🏢 Agency", "🔍 Pain Point". Each pill: padding 4px 10px, border-radius 14px, font-size 10.5px, font-weight 600, cursor pointer, border 1px solid #E8E8E4, background white, color #6B6870. Active pill: background #0F172A, color white, border-color #0F172A. Default active: "🚀 Product".
+MESSAGES AREA: flex 1, overflow-y auto, padding 20px 24px, display flex, flex-direction column, gap 16px.
+When no messages exist yet, show a welcome state (centered, no card): A ✉️ emoji at 40px, then the text "Select a recipient and a pitch type, then tell me:" in 13px font-weight 600 color #18171A, margin-bottom 12px. Below that, show 4 example starter prompts as small clickable chips (inline flex-wrap, gap 6px):
+"I want to apply for their Head of Growth role"
+"I built a tool that solves their outreach problem"
+"I noticed a pain point in their checkout flow"
+"I want to pitch my design agency"
+Each chip: background white, border 1px solid #E8E8E4, padding 5px 12px, border-radius 14px, font-size 11px, color #6B6870, cursor pointer. On hover: background #F4F3EF.
+Messages in the chatbox follow the exact same bubble style as the main Ask Spydar chat (user bubble dark right-aligned, AI bubble white left-aligned with spider avatar). Use the same component or replicate the same styles.
+INPUT AREA: padding 14px 20px, border-top 1px solid #E8E8E4, background white, flex-shrink 0. A flex row with gap 8px. Textarea (flex 1, same style as main chat textarea, placeholder "Describe what you want to achieve with this email...") and the send button (same dark 42x42px button with ➤). Below: hint text "Spydar will write a personalized cold email + a follow-up for no reply" in 10px, color #A8A6AE.
+AI RESPONSE FORMAT:
+When the user sends a message, add their message as a user bubble. After 1.5 seconds, replace the typing indicator with an AI message that contains two generated email cards (described below). Use mock/static content for now since the backend is not connected.
+RIGHT COLUMN — Email Output Panel (width 320px, flex-shrink 0, border-left 1px solid #E8E8E4, background white, overflow-y auto):
+Header: "Generated Emails" in 12px, font-weight 800, color #18171A, padding 16px 16px 10px, border-bottom 1px solid #E8E8E4. Right side of header: a small count badge showing how many emails have been generated, in DM Mono 10px, background #F4F3EF, padding 2px 7px, border-radius 8px.
+When no emails are generated yet: show centered placeholder text — ✉️ emoji at 32px color #D4D3CE, then "Your emails will appear here" in 12px, color #A8A6AE, text-align center, padding 40px 20px.
+When emails are generated, show EMAIL CARDS stacked vertically with gap 12px and padding 12px:
+Each EMAIL CARD: background white, border 1px solid #E8E8E4, border-radius 8px, overflow hidden.
+Card header: padding 10px 14px, border-bottom 1px solid #E8E8E4, background #FAFAF8. Display flex, align-items center, justify-content space-between. Left: a type badge (e.g. "COLD EMAIL" or "FOLLOW-UP" in DM Mono 9px uppercase, font-weight 700 — Cold Email in background #EEF3FF, color #1A56DB; Follow-Up in background #FFFBEB, color #D97706). Also shows "To: [recipient name]" in 11px, color #6B6870, margin-left 8px. Right: two icon buttons — a copy icon 📋 (on click copies the email body to clipboard) and a trash icon 🗑 (on click removes the card), each 26x26px, border-radius 5px, background transparent, border 1px solid #E8E8E4, font-size 12px, cursor pointer.
+Card body: padding 12px 14px.
+Subject line: "Subject:" label in DM Mono 9px grey + the subject text in 12px, font-weight 600, color #18171A, margin-bottom 8px.
+Email body: font-size 12px, color #18171A, line-height 1.6, white-space pre-wrap. Show the full email text. Max around 10 lines visible, with a "Show more / Show less" toggle below if longer.
+Card footer: padding 8px 14px, border-top 1px solid #E8E8E4, display flex, gap 6px. Two buttons: "📋 Copy" (dark button, font-size 10px, padding 4px 10px) and "↓ Save Draft" (ghost button, same size). On copy: button text changes to "✓ Copied!" for 2 seconds then reverts.
+STEP 5 — SAVE DRAFTS:
+Add a "Saved Drafts" section below the generated email cards in the right panel. A section label "Saved Drafts" in 10px uppercase DM Mono grey, margin-top 16px. Below it, show saved draft cards in a stacked list. Each saved draft card: padding 10px 12px, background #F4F3EF, border-radius 6px, margin-bottom 6px. Shows: recipient name in 11px bold, email type badge (Cold Email / Follow-Up), a "Sent" toggle button that turns green when clicked (marking it as sent), and a trash button to delete. Store saved drafts in React useState array.
+STEP 6 — UPDATE TOPBAR:
+In Topbar.jsx, add the /pitch route to the title map: path "/pitch" shows title "Pitch Emails" bold 14px, subtitle "— AI-written cold outreach" in 12px grey.

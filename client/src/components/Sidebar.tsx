@@ -14,6 +14,7 @@ const navMain: NavItemData[] = [
   { icon: "⊞", label: "Dashboard", path: "/dashboard" },
   { icon: "👥", label: "My Leads", path: "/leads", badge: "847", badgeStyle: "default" as const },
   { icon: "✅", label: "Email Validator", path: "/validator" },
+  { icon: "✉️", label: "Pitch Emails", path: "/pitch" },
 ];
 
 const navAccount = [

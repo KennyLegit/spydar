@@ -13,6 +13,7 @@ const pageMeta: Record<string, PageMeta> = {
   "/pricing": { title: "Plans & Billing" },
   "/notifications": { title: "Notifications", subtitle: "— 3 unread" },
   "/settings": { title: "Settings" },
+  "/pitch": { title: "Pitch Emails", subtitle: "— AI-written cold outreach" },
 };
 
 export default function Topbar() {

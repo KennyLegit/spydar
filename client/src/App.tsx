@@ -12,6 +12,7 @@ import ValidatorPage from "@/pages/ValidatorPage";
 import PricingPage from "@/pages/PricingPage";
 import NotificationsPage from "@/pages/NotificationsPage";
 import SettingsPage from "@/pages/SettingsPage";
+import PitchPage from "@/pages/PitchPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -36,6 +37,7 @@ function Router() {
               <Route path="/pricing" component={PricingPage} />
               <Route path="/notifications" component={NotificationsPage} />
               <Route path="/settings" component={SettingsPage} />
+              <Route path="/pitch" component={PitchPage} />
               <Route component={NotFound} />
             </Switch>
           </div>

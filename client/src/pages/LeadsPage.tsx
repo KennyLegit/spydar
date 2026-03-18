@@ -342,7 +342,7 @@ export default function LeadsPage() {
                   style={{ accentColor: "#1A56DB", width: 13, height: 13, cursor: "pointer" }}
                 />
               </th>
-              {["Person", "Email", "Phone", "Company", "Source", "Status", "Added"].map((col) => (
+              {["Person", "Email", "Phone", "Company", "Source", "Status", "Added", ""].map((col) => (
                 <th
                   key={col}
                   style={{
@@ -509,6 +509,36 @@ export default function LeadsPage() {
                     <span style={{ fontFamily: '"DM Mono", monospace', fontSize: 10, color: "#A8A6AE" }}>
                       {lead.added}
                     </span>
+                  </td>
+
+                  {/* Pitch button */}
+                  <td style={{ padding: "9px 14px", borderBottom: "1px solid #FAFAF8", verticalAlign: "middle" }}>
+                    <button
+                      data-testid={`btn-pitch-${lead.id}`}
+                      onClick={() => {
+                        const params = new URLSearchParams({
+                          name: lead.name,
+                          title: lead.title,
+                          company: lead.company,
+                          email: lead.email,
+                        });
+                        navigate(`/pitch?${params.toString()}`);
+                      }}
+                      style={{
+                        background: "transparent",
+                        border: "1px solid #E8E8E4",
+                        color: "#1A56DB",
+                        fontSize: 10,
+                        fontWeight: 600,
+                        padding: "3px 9px",
+                        borderRadius: 5,
+                        cursor: "pointer",
+                        fontFamily: '"Cabinet Grotesk", sans-serif',
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      ✉️ Pitch
+                    </button>
                   </td>
                 </tr>
               );
