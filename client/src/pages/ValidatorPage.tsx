@@ -125,6 +125,21 @@ export default function ValidatorPage() {
         </div>
       </div>
 
+      {/* DESCRIPTION HINT */}
+      <div
+        style={{
+          flexShrink: 0,
+          padding: "5px 20px 7px",
+          background: "#FAFAF8",
+          borderBottom: "1px solid #E8E8E4",
+          fontSize: 10.5,
+          color: "#A8A6AE",
+          fontFamily: '"Cabinet Grotesk", sans-serif',
+        }}
+      >
+        One email per line. Bulk validate up to 1,500 emails at once on your Growth plan. Works for leads from LinkedIn, Maps, TikTok, Instagram, and any scrape source.
+      </div>
+
       {/* STICKY TOOLBAR */}
       <div
         data-testid="toolbar-validator"

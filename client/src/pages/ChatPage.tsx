@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import linkedinLogo from "@assets/linkedin_1773536770694.png";
-import ResultsCard, { type LeadRow } from "@/components/ResultsCard";
+import ResultsCard, { type LeadRow, type TikTokRow } from "@/components/ResultsCard";
 
 type ToolCall = {
   id: number;
@@ -12,7 +12,7 @@ type ToolCall = {
 type ResultsCardData = {
   source: "LinkedIn" | "Maps" | "Website" | "Instagram" | "Reddit" | "TikTok";
   title: string;
-  rows: LeadRow[];
+  rows: (LeadRow | TikTokRow)[];
 };
 
 type Message = {
@@ -28,6 +28,14 @@ const sampleRows: LeadRow[] = [
   { id: 2, name: "Olatunde Amokeye",     title: "CTO",                    email: "t.amokeye@flutterwave.com",   status: "Valid" },
   { id: 3, name: "Ini Ebong",            title: "Head of Partnerships",   email: "i.ebong@flutterwave.com",     status: "Risky" },
   { id: 4, name: "Dotun Olowoporoku",    title: "VP Growth",              email: "",                             status: "N/A" },
+];
+
+const tiktokSampleRows: TikTokRow[] = [
+  { id: 1, displayName: "FitNaija",       username: "@fitnaija_official", followers: 287000, engagementRate: 8.4, niche: "#fitnaija #workoutmotivation", videos: 312 },
+  { id: 2, displayName: "Coach Emeka",    username: "@coachem_fitness",   followers: 143000, engagementRate: 6.1, niche: "#lagosfit #weightloss",        videos: 198 },
+  { id: 3, displayName: "Abuja Gym Girl", username: "@abujagymgirl",      followers: 98000,  engagementRate: 4.7, niche: "#abujafit #gymmotivation",     videos: 441 },
+  { id: 4, displayName: "NaijaShred",     username: "@naijashred",        followers: 76000,  engagementRate: 3.2, niche: "#naijafit #homeworkout",        videos: 87  },
+  { id: 5, displayName: "Fit by Temi",    username: "@fitbytemi",         followers: 54000,  engagementRate: 2.1, niche: "#temifitness #femalefit",       videos: 203 },
 ];
 
 const initialMessages: Message[] = [
@@ -49,6 +57,21 @@ const initialMessages: Message[] = [
       source: "LinkedIn",
       title: "Flutterwave — Decision Makers",
       rows: sampleRows,
+    },
+  },
+  {
+    id: 3,
+    role: "user",
+    text: "Find fitness influencers in Nigeria on TikTok with over 50K followers",
+  },
+  {
+    id: 4,
+    role: "assistant",
+    text: "Found 5 TikTok fitness creators in Nigeria with verified follower counts. Here is the breakdown:",
+    resultsCard: {
+      source: "TikTok",
+      title: "Nigerian Fitness Creators — TikTok",
+      rows: tiktokSampleRows,
     },
   },
 ];
@@ -80,6 +103,19 @@ const promptCards = [
     fill: "Search Reddit for posts about CRM frustration and pain points",
   },
 ];
+
+function getPlaceholderText(chip: string): string {
+  const map: Record<string, string> = {
+    "🔗 LinkedIn":       "Search by company name, paste a LinkedIn URL, or try 'CEO at Paystack'",
+    "🗺️ Maps":           "Try 'dentists in Victoria Island Lagos' or paste a Google Maps URL",
+    "🌐 Website":        "Paste a domain like stripe.com to extract team and contact info",
+    "👽 Reddit":         "Search a topic like 'CRM frustration' or paste a subreddit URL",
+    "📸 Instagram":      "Search a hashtag like #saas or paste a profile URL",
+    "🎵 TikTok":         "Paste a TikTok profile URL, hashtag (#fitness), or username (@account)",
+    "✅ Validate Emails": "Paste email addresses to validate, one per line",
+  };
+  return map[chip] ?? "Paste a URL or describe what you want to find...";
+}
 
 const toolChips = [
   "🔗 LinkedIn",
@@ -409,9 +445,9 @@ function AssistantBubble({ message }: { message: Message }) {
       {message.resultsCard && (
         <div style={{ paddingLeft: 36 }}>
           <ResultsCard
-            source={message.resultsCard.source}
+            source={message.resultsCard.source as any}
             title={message.resultsCard.title}
-            rows={message.resultsCard.rows}
+            rows={message.resultsCard.rows as any}
           />
         </div>
       )}
@@ -593,7 +629,7 @@ export default function ChatPage() {
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder="Paste a URL or describe what you want to find..."
+            placeholder={getPlaceholderText(activeChip)}
             rows={1}
             style={{
               flex: 1,

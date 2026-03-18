@@ -1,0 +1,87 @@
+I need to update the Spydar chat page to properly handle TikTok scraping results. The TikTok chip already exists in the quick tool chips row. Now I need to make it work correctly with its own results card format.
+ 
+=== CHANGE 1: CHATPAGE.JSX — TIKTOK CHIP ACTIVE STYLE ===
+ 
+In src/pages/ChatPage.jsx, find the quick tool chips row. The "🎵 TikTok" chip is currently styled the same as all other chips. Update it so that when the TikTok chip is the active chip, the input textarea placeholder changes to:
+  "Paste a TikTok profile URL, hashtag (#fitness), or username (@account)..."
+ 
+Add a function getPlaceholderText(activeChip) that returns a specific placeholder string per chip:
+  "🔗 LinkedIn" → "Search by company name, paste a LinkedIn URL, or try 'CEO at Paystack'"
+  "🗺️ Maps" → "Try 'dentists in Victoria Island Lagos' or paste a Google Maps URL"
+  "🌐 Website" → "Paste a domain like stripe.com to extract team and contact info"
+  "👽 Reddit" → "Search a topic like 'CRM frustration' or paste a subreddit URL"
+  "📸 Instagram" → "Search a hashtag like #saas or paste a profile URL"
+  "🎵 TikTok" → "Paste a TikTok profile URL, hashtag (#fitness), or username (@account)"
+  "✅ Validate Emails" → "Paste email addresses to validate, one per line"
+ 
+Pass this function's return value as the placeholder on the textarea element.
+ 
+=== CHANGE 2: RESULTSCARD.JSX — TIKTOK CARD VARIANT ===
+ 
+In src/components/ResultsCard.jsx, the component already renders a generic table. Add support for a "tiktok" variant. The ResultsCard component should accept a prop called "source" (string). When source === "tiktok", render TikTok-specific columns instead of the default person/email/status columns.
+ 
+TIKTOK TABLE HEADER COLUMNS (in order):
+  1. "Creator" — shows avatar circle + display name + @username below it
+  2. "Followers" — follower count in DM Mono
+  3. "Eng. Rate" — engagement rate percentage (likes+comments / followers)
+  4. "Niche" — main content category or top hashtag
+  5. "Videos" — total video count in DM Mono
+  6. "Profile" — a small "View ↗" link button
+ 
+TIKTOK CREATOR CELL style:
+  display flex, align-items center, gap 8px.
+  Avatar: 28x28px circle, border-radius 50%, background a color derived from the name, display flex, align-items center, justify-content center, font-size 9px, font-weight 800, color white, flex-shrink 0. Use the first letter of the display name as the avatar text.
+  Info div: display flex, flex-direction column.
+    Display name: 12.5px, font-weight 600, color #18171A.
+    Username: "@username" in DM Mono 10px, color #A8A6AE.
+ 
+FOLLOWER COUNT style: font DM Mono 11px, color #18171A. Format large numbers: if >= 1000000 show "2.4M", if >= 1000 show "142K", else show the raw number.
+ 
+ENGAGEMENT RATE style: A small colored badge.
+  If rate >= 5%: background #ECFDF5, color #059669 (high engagement)
+  If rate 2-4.99%: background #FFFBEB, color #D97706 (medium)
+  If rate < 2%: background #FEF2F2, color #DC2626 (low)
+  Font DM Mono 10px, padding 2px 6px, border-radius 4px, font-weight 600.
+ 
+NICHE CELL: The main content niche or top hashtag. Font 11.5px, color #6B6870.
+ 
+VIDEOS CELL: Font DM Mono 11px, color #6B6870.
+ 
+PROFILE CELL: A small "View ↗" link button with background transparent, border 1px solid #E8E8E4, color #1A56DB, font-size 10px, font-weight 600, padding 3px 8px, border-radius 4px, cursor pointer. On hover: background #EEF3FF.
+ 
+=== CHANGE 3: CHATPAGE.JSX — ADD TIKTOK SAMPLE CONVERSATION ===
+ 
+Add a second sample conversation to the initial messages in ChatPage state. This shows what TikTok results look like. Add these to the messages array after the existing Flutterwave conversation:
+ 
+Message 1 (user): "Find fitness influencers in Nigeria on TikTok with over 50K followers"
+ 
+Message 2 (AI): "Found 5 TikTok fitness creators in Nigeria with verified follower counts. Here is the breakdown:"
+ 
+Below this AI message, attach a ResultsCard with source="tiktok" and these 5 sample rows:
+ 
+Row 1:
+  displayName: "FitNaija", username: "@fitnaija_official"
+  followers: 287000, engagementRate: 8.4, niche: "#fitnaija #workoutmotivation", videos: 312
+ 
+Row 2:
+  displayName: "Coach Emeka", username: "@coachem_fitness"
+  followers: 143000, engagementRate: 6.1, niche: "#lagosfit #weightloss", videos: 198
+ 
+Row 3:
+  displayName: "Abuja Gym Girl", username: "@abujagymgirl"
+  followers: 98000, engagementRate: 4.7, niche: "#abujafit #gymmotivation", videos: 441
+ 
+Row 4:
+  displayName: "NaijaShred", username: "@naijashred"
+  followers: 76000, engagementRate: 3.2, niche: "#naijafit #homeworkout", videos: 87
+ 
+Row 5:
+  displayName: "Fit by Temi", username: "@fitbytemi"
+  followers: 54000, engagementRate: 2.1, niche: "#temifitness #femalefit", videos: 203
+ 
+Add a SOURCE TAG for TikTok to the SourceTag component (or wherever source tag colors are defined):
+  TikTok: background #F0FDF4, color #166534, label "TikTok"
+ 
+=== CHANGE 4: VALIDATOR PAGE HINT ===
+In the Email Validator page (ValidatorPage.jsx), update the card description text to include a note about TikTok profiles:
+Change the existing description to: "One email per line. Bulk validate up to 1,500 emails at once on your Growth plan. Works for leads from LinkedIn, Maps, TikTok, Instagram, and any scrape source."
